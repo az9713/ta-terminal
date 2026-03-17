@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bloomberg Terminal Dark Theme */
+:root {
+  --background: 220 20% 4%;
+  --foreground: 45 5% 85%;
+  --card: 220 18% 7%;
+  --card-foreground: 45 5% 85%;
+  --popover: 220 18% 7%;
+  --popover-foreground: 45 5% 85%;
+  --primary: 36 100% 50%;
+  --primary-foreground: 220 20% 4%;
+  --secondary: 220 15% 12%;
+  --secondary-foreground: 45 5% 85%;
+  --muted: 220 15% 12%;
+  --muted-foreground: 220 5% 50%;
+  --accent: 220 15% 15%;
+  --accent-foreground: 45 5% 85%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 15% 15%;
+  --input: 220 15% 15%;
+  --ring: 36 100% 50%;
+  --radius: 0.25rem;
+
+  /* Bloomberg custom tokens */
+  --bb-bg: #0a0e14;
+  --bb-surface: #0f1419;
+  --bb-surface-2: #141a22;
+  --bb-border: #1e2836;
+  --bb-border-bright: #2a3a4e;
+  --bb-text: #c8d0d8;
+  --bb-text-muted: #5a6a7a;
+  --bb-text-faint: #3a4a5a;
+  --bb-amber: #ff9800;
+  --bb-amber-dim: #b36b00;
+  --bb-green: #00e676;
+  --bb-green-dim: #1b5e20;
+  --bb-red: #ff1744;
+  --bb-red-dim: #b71c1c;
+  --bb-blue: #448aff;
+  --bb-cyan: #00e5ff;
+  --bb-yellow: #ffea00;
+  --bb-white: #e0e8f0;
+  --bb-orange: #ff6d00;
+}
+
+.dark {
+  --background: 220 20% 4%;
+  --foreground: 45 5% 85%;
+  --card: 220 18% 7%;
+  --card-foreground: 45 5% 85%;
+  --popover: 220 18% 7%;
+  --popover-foreground: 45 5% 85%;
+  --primary: 36 100% 50%;
+  --primary-foreground: 220 20% 4%;
+  --secondary: 220 15% 12%;
+  --secondary-foreground: 45 5% 85%;
+  --muted: 220 15% 12%;
+  --muted-foreground: 220 5% 50%;
+  --accent: 220 15% 15%;
+  --accent-foreground: 45 5% 85%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 15% 15%;
+  --input: 220 15% 15%;
+  --ring: 36 100% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply text-foreground;
+    background: var(--bb-bg);
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Bloomberg scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bb-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bb-border-bright);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bb-text-muted);
+}
+
+/* Scanline effect for retro terminal feel */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Glow effect for headers */
+.bb-glow {
+  text-shadow: 0 0 8px var(--bb-amber), 0 0 2px var(--bb-amber);
+}
+
+.bb-glow-green {
+  text-shadow: 0 0 6px var(--bb-green);
+}
+
+.bb-glow-red {
+  text-shadow: 0 0 6px var(--bb-red);
+}
+
+/* Cell flash animation for data updates */
+@keyframes flash-green {
+  0% { background: rgba(0, 230, 118, 0.3); }
+  100% { background: transparent; }
+}
+@keyframes flash-red {
+  0% { background: rgba(255, 23, 68, 0.3); }
+  100% { background: transparent; }
+}
+.flash-up { animation: flash-green 0.6s ease-out; }
+.flash-down { animation: flash-red 0.6s ease-out; }
+
+/* Category badge colors */
+.cat-momentum { color: var(--bb-cyan); border-color: rgba(0, 229, 255, 0.3); }
+.cat-trend { color: var(--bb-amber); border-color: rgba(255, 152, 0, 0.3); }
+.cat-volatility { color: #e040fb; border-color: rgba(224, 64, 251, 0.3); }
+.cat-volume { color: var(--bb-blue); border-color: rgba(68, 138, 255, 0.3); }
+.cat-moving-avg { color: var(--bb-green); border-color: rgba(0, 230, 118, 0.3); }
